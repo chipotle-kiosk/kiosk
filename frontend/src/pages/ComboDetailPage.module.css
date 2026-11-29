@@ -1,0 +1,115 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 위쪽 큰 사진. 이미지가 없으면(null) --color-beige-soft 박스. */
+.hero {
+  height: var(--size-hero-image);
+  background: var(--color-beige-soft);
+  overflow: hidden;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 사진 오른쪽 위의 "추천 조합" 알약 (흰 바탕, 빨간 글자) */
+.heroBadge {
+  position: absolute;
+  top: var(--back-button-top);
+  right: var(--space-page);
+  display: inline-flex;
+  align-items: center;
+  padding: var(--badge-lg-padding-y) var(--badge-lg-padding-x);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--font-body);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-hero-gap) var(--space-page-wide) 0;
+}
+
+.price {
+  margin: var(--space-lg) 0 0;
+  font-size: var(--font-price);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.info {
+  margin-top: var(--space-page);
+}
+
+.infoInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-info-y) var(--space-info-x);
+}
+
+.infoLabel {
+  margin: 0;
+  font-size: var(--font-body);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  color: var(--color-text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* 시안의 칩은 공통 Chip보다 크다. 공통 컴포넌트는 그대로 두고 이 화면에서만 키운다. */
+.chips > span {
+  padding: var(--chip-padding-y) var(--chip-padding-x);
+  font-size: var(--font-body);
+}
+
+.notice,
+.error {
+  margin: var(--space-md) 0 0;
+  font-size: var(--font-caption);
+  line-height: 1.3;
+}
+
+.notice {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-banner);
+  background: var(--color-beige-soft);
+  color: var(--color-text-sub);
+}
+
+.error {
+  color: var(--color-primary);
+}
+
+.status {
+  margin: 0;
+  padding: var(--space-lg) 0;
+  text-align: center;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+}
+
+.footer {
+  position: absolute;
+  right: var(--space-page-wide);
+  bottom: var(--space-footer-bottom);
+  left: var(--space-page-wide);
+}
