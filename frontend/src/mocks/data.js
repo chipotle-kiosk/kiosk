@@ -53,20 +53,21 @@ export const INGREDIENT_GROUPS = [
 ];
 
 // 추천 조합 정의. 가격과 품절 여부는 구성 재료로 계산한다. (3번은 바바코아가 품절이라 품절)
+// 사진은 frontend/public/images/ 에 있다.
 export const COMBO_DEFS = [
-  { comboId: 1, name: '치킨 부리또 볼', description: '현미와 블랙빈을 올린 치킨 볼', imageUrl: null, displayRank: 1, ingredientIds: [1, 6, 7, 9, 14, 16] },
-  { comboId: 2, name: '스테이크 부리또', description: '스테이크와 화이타 야채 부리또', imageUrl: null, displayRank: 2, ingredientIds: [2, 6, 7, 10, 15, 17] },
-  { comboId: 3, name: '바바코아 샐러드', description: null, imageUrl: null, displayRank: 3, ingredientIds: [4, 5, 7, 11, 15, 17] },
-  { comboId: 4, name: '카르니타스 부리또 볼', description: null, imageUrl: null, displayRank: 4, ingredientIds: [1, 5, 8, 12, 14, 16] },
-  { comboId: 5, name: '소프리타스 타코', description: '비건 타코', imageUrl: null, displayRank: 5, ingredientIds: [3, 6, 7, 13, 15, 17] },
-  { comboId: 6, name: '스테이크 샐러드', description: null, imageUrl: null, displayRank: 6, ingredientIds: [4, 5, 7, 10, 14, 18] },
+  { comboId: 1, name: '치킨 부리또 볼', description: '현미와 블랙빈을 올린 치킨 볼', imageUrl: '/images/combo-chicken-bowl.jpg', displayRank: 1, ingredientIds: [1, 6, 7, 9, 14, 16] },
+  { comboId: 2, name: '스테이크 부리또', description: '스테이크와 화이타 야채 부리또', imageUrl: '/images/combo-steak-burrito.jpg', displayRank: 2, ingredientIds: [2, 6, 7, 10, 15, 17] },
+  { comboId: 3, name: '바바코아 샐러드', description: null, imageUrl: '/images/combo-barbacoa-salad.jpg', displayRank: 3, ingredientIds: [4, 5, 7, 11, 15, 17] },
+  { comboId: 4, name: '카르니타스 타코', description: null, imageUrl: '/images/combo-04.jpg', displayRank: 4, ingredientIds: [3, 8, 12, 14, 16] },
+  { comboId: 5, name: '소프리타스 볼', description: '비건 볼', imageUrl: '/images/combo-05.jpg', displayRank: 5, ingredientIds: [1, 6, 7, 13, 15, 17] },
+  { comboId: 6, name: '치킨 샐러드', description: null, imageUrl: '/images/combo-06.jpg', displayRank: 6, ingredientIds: [4, 7, 9, 14, 16] },
 ];
 
 export const SIDE_MENUS = [
-  { sideMenuId: 1, category: 'SIDE', name: '칩', description: null, price: 2500, imageUrl: null, available: true },
-  { sideMenuId: 2, category: 'SIDE', name: '과카몰리', description: null, price: 3500, imageUrl: null, available: true },
-  { sideMenuId: 3, category: 'DRINK', name: '콜라', description: null, price: 2500, imageUrl: null, available: true },
-  { sideMenuId: 4, category: 'DRINK', name: '사이다', description: null, price: 2500, imageUrl: null, available: false },
+  { sideMenuId: 1, category: 'SIDE', name: '칩', description: null, price: 2500, imageUrl: '/images/side-chips.jpg', available: true },
+  { sideMenuId: 2, category: 'SIDE', name: '과카몰리', description: null, price: 3500, imageUrl: '/images/side-guacamole.jpg', available: true },
+  { sideMenuId: 3, category: 'DRINK', name: '콜라', description: null, price: 2500, imageUrl: '/images/drink-cola.jpg', available: true },
+  { sideMenuId: 4, category: 'DRINK', name: '사이다', description: null, price: 2500, imageUrl: '/images/drink-cider.jpg', available: false },
 ];
 
 // 테스트 회원 (멤버십 번호 8자리)
