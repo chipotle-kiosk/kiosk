@@ -1,0 +1,22 @@
+# 공통
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# frontend
+node_modules/
+dist/
+
+# backend (Gradle, Maven)
+.gradle/
+build/
+target/
+*.class
+out/
+application-local.properties
+application-local.yml

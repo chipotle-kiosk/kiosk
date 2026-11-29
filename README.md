@@ -1,0 +1,47 @@
+# kiosk
+
+치폴레 주문 키오스크. 소프트웨어공학(캡스톤디자인) 6조 치폴레.
+고객용 1080×1920 세로 키오스크 화면과 직원 주문 관리 화면을 만듦.
+
+## 구성
+- `frontend/`: React(Vite)
+- `backend/`: Java Spring Boot, MySQL
+- `docs/`: `DB설계.md`(테이블, 주문·결제 규칙), `API명세.md`(화면별 호출 API). 개발은 이 두 문서를 기준으로 함
+
+## 담당
+| 이름 | 담당 |
+|---|---|
+| 김지우 | 프론트 세팅·공통(라우팅, API 클라이언트, 장바구니 상태, 120초 초기화), UI-01 주문 시작, UI-02 주문 유형 선택, UI-03 메뉴 목록, UI-04 추천 조합 상세, UI-05 재료 선택 |
+| 손수연 | 프론트 UI-06 장바구니, UI-07 멤버십 조회, UI-08 결제, UI-09 주문 완료, UI-10 직원 주문 관리 |
+| 이의현 | 백엔드 세팅, DB 스키마·시드, 주문 생성·결제·주문 조회 API, 모의 결제 |
+| 손채린(팀장) | 백엔드 메뉴 조회·재료 검증·멤버 조회 API, 직원 인증, 직원 주문 API, main merge |
+
+## 실행
+프론트
+```
+cd frontend
+npm install
+npm run dev
+```
+백엔드: 실행 방법은 세팅 후 추가함. 접속 정보는 환경변수(`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `STAFF_API_KEY`)로 설정함.
+
+## 브랜치 규칙
+- `main`: 시연·제출용. 팀장(손채린)만 merge함
+- `develop`: 통합 브랜치. 기능이 끝나면 여기로 합침
+- `feature/이름-기능`: 작업 브랜치. develop에서 만들어 develop으로 합침 (예: `feature/jiwoo-ui05`)
+- `fix/이름-내용`: 버그 수정 브랜치
+
+## 커밋 메시지
+`type: 내용` 형식. type은 feat, fix, docs, refactor, style, chore 중 하나.
+예: `feat: UI-05 재료 선택 화면 구현`
+
+## 작업 순서
+1. `git checkout develop` → `git pull`
+2. `git checkout -b feature/이름-기능`
+3. 작업 후 커밋, `git push -u origin feature/이름-기능`
+4. develop으로 PR을 만들고 팀원에게 알림 (시간이 없으면 팀장에게 merge 요청)
+5. 프론트와 백엔드는 폴더가 달라 충돌이 적지만, develop을 자주 pull함
+
+## 주의
+- `.env`, 비밀번호, 직원 키는 절대 커밋하지 않음
+- 문서를 고칠 때는 `docs/`만 수정하고 커밋 메시지는 `docs: 내용`으로 함
