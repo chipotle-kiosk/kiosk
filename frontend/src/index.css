@@ -1,0 +1,13 @@
+/* 전역 리셋만 둔다. 화면 스타일은 pages/XxxPage.module.css 에서 각자 작성한다. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
