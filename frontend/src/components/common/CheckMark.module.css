@@ -1,0 +1,31 @@
+.root {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-card);
+  background: var(--color-surface);
+  color: var(--color-on-primary);
+}
+
+.square {
+  width: var(--size-checkbox);
+  height: var(--size-checkbox);
+  border-radius: var(--radius-checkbox);
+}
+
+.circle {
+  width: var(--size-check-circle);
+  height: var(--size-check-circle);
+  border-radius: var(--radius-pill);
+}
+
+.checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+}

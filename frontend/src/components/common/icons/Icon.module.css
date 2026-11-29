@@ -1,0 +1,7 @@
+/* 아이콘 크기는 감싸는 요소의 글자 크기(font-size)를 따른다. */
+.icon {
+  display: block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}

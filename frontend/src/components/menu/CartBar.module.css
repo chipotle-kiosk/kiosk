@@ -1,0 +1,28 @@
+.root {
+  position: absolute;
+  right: var(--space-page);
+  bottom: var(--space-page);
+  left: var(--space-page);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-button-height);
+  margin: 0;
+  padding: 0 var(--space-cart-x);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.count {
+  font-size: var(--font-body);
+  font-weight: var(--weight-medium);
+}
+
+.total {
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
+}

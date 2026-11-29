@@ -1,0 +1,11 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--badge-padding-y) var(--badge-padding-x);
+  border-radius: var(--radius-pill);
+  background: var(--color-beige-soft);
+  color: var(--color-text);
+  font-size: var(--font-small);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+}

@@ -1,0 +1,69 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.decoTop,
+.decoBottom {
+  position: absolute;
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+}
+
+.decoTop {
+  top: var(--deco-top-offset);
+  right: var(--deco-top-offset);
+  width: var(--size-deco-top);
+  height: var(--size-deco-top);
+  background: var(--color-primary-soft);
+}
+
+.decoBottom {
+  bottom: var(--deco-bottom-offset-y);
+  left: var(--deco-bottom-offset-x);
+  width: var(--size-deco-bottom);
+  height: var(--size-deco-bottom);
+  background: var(--color-panel);
+}
+
+.hero {
+  position: absolute;
+  top: var(--space-hero-top);
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--font-heading);
+  font-weight: var(--weight-regular);
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
+
+.action {
+  position: absolute;
+  right: var(--space-start-x);
+  bottom: var(--space-start-bottom);
+  left: var(--space-start-x);
+}
+
+/* UI-01의 [주문 시작]은 다른 화면 버튼보다 높다(시안). 공통 Button 컴포넌트는 그대로 두고 이 화면에서만 높이를 바꾼다. */
+.action button {
+  height: var(--size-start-button);
+}

@@ -1,0 +1,16 @@
+.root {
+  display: block;
+  flex-shrink: 0;
+  width: var(--size-thumb);
+  height: var(--size-thumb);
+  border-radius: var(--radius-back);
+  background: var(--color-beige-soft);
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 품절 카드: 사진을 흐리게 */
+.dimmed {
+  opacity: var(--opacity-soldout);
+  filter: var(--filter-soldout);
+}

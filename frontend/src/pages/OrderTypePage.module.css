@@ -1,0 +1,84 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--back-button-top) + var(--size-back-button) + var(--space-back-title-order)) var(--space-page-wide) 0;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+/* 시안의 카드 테두리는 선택 안 된 상태에서 더 굵고 진한 베이지다. 선택된 카드(aria-pressed)는 공통 스타일을 그대로 쓴다. */
+.card:not([aria-pressed='true']) {
+  border: var(--border-card-strong);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-option-icon);
+  padding: var(--space-option-y) 0 var(--space-option-y) var(--space-option-x);
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-order-icon);
+  height: var(--size-order-icon);
+  border-radius: var(--radius-banner);
+  background: var(--color-beige-soft);
+  color: var(--color-text);
+  font-size: var(--size-order-icon-glyph);
+}
+
+/* 카드를 선택하면 아이콘이 --color-primary로 바뀐다. */
+.card[aria-pressed='true'] .icon {
+  color: var(--color-primary);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.optionTitle {
+  font-size: var(--font-order-title);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.optionDescription {
+  font-size: var(--font-order-desc);
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
+  color: var(--color-text-muted);
+}
+
+/* UI-02는 부제가 다른 화면보다 크다. 공통 ScreenTitle의 부제 글자 크기만 이 화면에서 바꾼다. */
+.header p {
+  font-size: var(--font-order-subtitle);
+}
+
+.footer {
+  position: absolute;
+  right: var(--space-page-wide);
+  bottom: var(--space-footer-bottom);
+  left: var(--space-page-wide);
+}
+
+/* 시안: [뒤로] : [다음] 폭이 약 1 : 2. 공통 ButtonRow의 1 : 1.3은 그대로 두고 이 화면에서만 바꾼다. */
+.footer button:first-child {
+  flex: 1 1 0;
+}
+
+.footer button:last-child {
+  flex: 2 1 0;
+}

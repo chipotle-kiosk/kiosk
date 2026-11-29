@@ -7,7 +7,8 @@ function computeScale() {
 }
 
 // 1080x1920 고정 캔버스. 자식 화면은 이 좌표계(1080x1920) 기준으로 작성한다.
-// 바깥 배경색과 캔버스 배경색은 임시 값이다.
+// 캔버스 배경은 --color-bg, 캔버스 바깥(양옆·위아래)은 --color-stage, 가장자리 그림자는 --shadow-frame.
+// 직원 화면(/staff)은 이 프레임을 쓰지 않는다.
 export default function KioskFrame({ children }) {
   const [scale, setScale] = useState(computeScale);
 
@@ -18,7 +19,7 @@ export default function KioskFrame({ children }) {
   }, []);
 
   return (
-    <div style={{ position: 'fixed', inset: 0, overflow: 'hidden', background: '#e5e5e5' }}>
+    <div style={{ position: 'fixed', inset: 0, overflow: 'hidden', background: 'var(--color-stage)' }}>
       <div
         style={{
           position: 'absolute',
@@ -27,7 +28,8 @@ export default function KioskFrame({ children }) {
           width: KIOSK_WIDTH,
           height: KIOSK_HEIGHT,
           overflow: 'hidden',
-          background: '#ffffff',
+          background: 'var(--color-bg)',
+          boxShadow: 'var(--shadow-frame)',
           transform: `translate(-50%, -50%) scale(${scale})`,
           transformOrigin: 'center center',
         }}
