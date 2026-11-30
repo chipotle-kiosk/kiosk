@@ -1,0 +1,22 @@
+.root {
+  position: absolute;
+  top: var(--back-button-top);
+  left: var(--space-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-back-button);
+  height: var(--size-back-button);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-back);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.icon {
+  width: var(--size-icon-back);
+  height: var(--size-icon-back);
+}

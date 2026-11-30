@@ -1,0 +1,80 @@
+/*
+ * 치폴레 키오스크 디자인 토큰
+ * 출처: 시스템 설계 문서 4장 UI-01~10 시안에서 픽셀 값을 측정해 정함.
+ * 단위: 실제 화면 1080x1920 기준 px (시안 844 폭 기준 측정값 x 1.28, 반올림).
+ * 이 파일은 지우·수연이 같이 쓰므로 값을 바꿀 때는 서로 알림.
+ */
+:root {
+  /* 색 */
+  --color-bg: #F6F7F1;            /* 화면 배경 (크림) */
+  --color-surface: #FFFFFF;       /* 카드, 키패드, 입력 영역 */
+  --color-primary: #B03428;       /* 주 버튼, 가격, 선택 표시 */
+  --color-primary-dark: #87291F;  /* 하단 장바구니 바 */
+  --color-primary-soft: #F7E6DF;  /* 선택된 카드 배경, 결제완료 배지, 장식 원 */
+  --color-beige: #EAE1D2;         /* 보조 버튼, 비활성 버튼, 새로고침 버튼 */
+  --color-beige-soft: #F2E9DA;    /* 재료 칩, 옅은 안내 박스 */
+  --color-panel: #F4F0E5;         /* 직원 화면 오른쪽 패널, UI-01 장식 원 */
+  --color-soldout: #F2EEE2;       /* 품절 카드 배경 */
+  --color-border: #ECE7DC;        /* 카드 테두리 */
+  --color-text: #23211C;          /* 제목, 본문 강조 */
+  --color-text-sub: #5E5A50;      /* 보조 본문 (재료 이름 설명 등) */
+  --color-text-muted: #8C8779;    /* 부제, 라벨, 비활성 글자 */
+  --color-on-primary: #FFFFFF;    /* 빨간 배경 위 글자 */
+  --color-status-cooking-bg: #FBE9C5;   /* 조리중 배지 배경 */
+  --color-status-cooking-text: #7A5C10; /* 조리중 배지 글자 */
+  --color-status-ready-bg: #DDEBDA;     /* 준비완료 배지 배경 */
+  --color-status-ready-text: #2E6B3E;   /* 준비완료 배지 글자 */
+  /* 결제완료 배지: 배경 --color-primary-soft, 글자 --color-primary */
+  --color-stage: #2B2420;         /* 키오스크 프레임(1080x1920) 바깥 배경. 직원 화면(/staff)은 쓰지 않음 */
+
+  /* 글자 */
+  --font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  --font-display: 104px;  /* UI-01 "환영합니다", 주문번호 A023 */
+  --font-title: 68px;     /* 화면 제목 */
+  --font-price: 56px;     /* 큰 가격 글자 (UI-04 가격, UI-05 현재 금액 값) */
+  --font-heading: 44px;   /* 카드 제목, 버튼 글자 */
+  --font-body: 34px;      /* 본문, 가격 */
+  --font-caption: 30px;   /* 부제, 설명, 라벨 */
+  --font-small: 25px;     /* 배지, 칩 (설계 기준 최소 18px 이상) */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* 간격 */
+  --space-page: 60px;     /* 화면 좌우 여백 */
+  --space-xs: 12px;
+  --space-sm: 20px;
+  --space-md: 30px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+  --gap-card: 30px;       /* 카드 사이, 버튼 사이 */
+
+  /* 크기 */
+  --size-touch-min: 48px;      /* 설계 기준 터치 영역 최소값 */
+  --size-back-button: 100px;   /* 왼쪽 위 둥근 뒤로 버튼 */
+  --size-button-height: 142px; /* 하단 큰 버튼, 장바구니 바 */
+  --size-checkbox: 68px;       /* UI-05 재료 선택 체크박스 */
+  --size-key-width: 290px;     /* UI-07 키패드 키 */
+  --size-key-height: 150px;
+
+  /* 모서리 */
+  --radius-pill: 999px;   /* 버튼, 장바구니 바, 배지, 칩 */
+  --radius-card: 44px;    /* 일반 카드 */
+  --radius-banner: 28px;  /* UI-03 "직접 만들기" 배너 */
+  --radius-key: 26px;     /* 키패드 키 */
+  --radius-back: 20px;    /* 뒤로 버튼 */
+  --radius-checkbox: 18px;
+
+  /* 테두리 */
+  --border-card: 2px solid var(--color-border);
+  --border-selected: 3px solid var(--color-primary);
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-body);
+}

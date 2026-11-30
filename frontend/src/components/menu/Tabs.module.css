@@ -1,0 +1,28 @@
+.root {
+  display: flex;
+  align-items: stretch;
+  height: var(--size-tab-height);
+  padding: var(--space-tab);
+  border-radius: var(--radius-pill);
+  background: var(--color-beige-soft);
+}
+
+.tab {
+  flex: 1 1 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-sub);
+  font-family: inherit;
+  font-size: var(--font-body);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.active {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--weight-bold);
+}

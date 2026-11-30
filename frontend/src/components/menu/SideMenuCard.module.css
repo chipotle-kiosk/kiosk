@@ -1,0 +1,127 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-xs);
+}
+
+.name {
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-regular);
+  line-height: 1.3;
+  color: var(--color-text-sub);
+}
+
+.price,
+.unavailable {
+  font-size: var(--font-body);
+  font-weight: var(--weight-bold);
+}
+
+.price {
+  color: var(--color-primary);
+}
+
+.unavailable {
+  color: var(--color-text-muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.quantity {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-beige);
+}
+
+.quantityButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-qty-button);
+  height: var(--size-qty-button);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.minus {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.plus {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.quantityButton:disabled {
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.quantityValue {
+  min-width: var(--size-qty-button);
+  text-align: center;
+  font-size: var(--font-body);
+  font-weight: var(--weight-bold);
+}
+
+.add {
+  height: var(--size-qty-button);
+  margin: 0;
+  padding: 0 var(--space-lg);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: inherit;
+  font-size: var(--font-body);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}

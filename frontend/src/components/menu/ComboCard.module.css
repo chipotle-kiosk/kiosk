@@ -1,0 +1,58 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-card-x);
+  padding: var(--space-combo-y) 0;
+}
+
+.text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+/* 이름이 길거나 품절 배지가 붙어 한 줄에 안 들어가면 배지가 다음 줄로 내려간다. */
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-xs);
+}
+
+/* 이름이 두 줄이 되면 줄 길이를 고르게 나눈다. */
+.name {
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* 재료 요약은 최대 두 줄, 넘치면 말줄임 */
+.summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: var(--font-body);
+  font-weight: var(--weight-regular);
+  line-height: 1.3;
+  color: var(--color-text-muted);
+}
+
+.price,
+.unavailable {
+  flex-shrink: 0;
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
+}
+
+.price {
+  color: var(--color-primary);
+}
+
+.unavailable {
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,48 @@
+/* 시안의 선택 안 된 카드 테두리는 더 굵고 진한 베이지다. 선택된 카드(aria-pressed)는 공통 스타일을 그대로 쓴다. */
+.card:not([aria-pressed='true']) {
+  border: var(--border-card-strong);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-card-x);
+  padding: var(--space-material-y) 0;
+}
+
+.text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+/* 이름이 길거나 품절 배지가 붙어 한 줄에 안 들어가면 배지가 다음 줄로 내려간다. */
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-xs);
+}
+
+.name {
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.hint {
+  font-size: var(--font-caption);
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
+  color: var(--color-text-muted);
+}
+
+.price {
+  flex-shrink: 0;
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-muted);
+}

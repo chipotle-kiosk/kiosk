@@ -1,0 +1,27 @@
+.root {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-md) var(--space-card-x);
+  border: var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.selected {
+  border: var(--border-selected);
+  background: var(--color-primary-soft);
+}
+
+.soldout {
+  background: var(--color-soldout);
+  color: var(--color-text-muted);
+  cursor: default;
+}
