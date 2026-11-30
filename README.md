@@ -35,6 +35,8 @@ docker compose up -d
 cd backend
 .\gradlew bootRun
 ```
+- 시드 데이터: 테스트 회원 번호 `12345678`, `00001234`. 바바코아(재료)와 레모네이드(음료)는 품절 상태로 들어 있다.
+- DB 직접 조회: `docker exec -it kiosk-mysql mysql --default-character-set=utf8mb4 -u kiosk -p kiosk` (옵션을 빼면 한글이 깨져 보인다)
 
 ## 브랜치 규칙
 - `main`: 시연·제출용. 팀장(손채린)만 merge함
