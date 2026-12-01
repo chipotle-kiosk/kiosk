@@ -1,0 +1,44 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-beige);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-stepper-button);
+  height: var(--size-stepper-button);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: var(--size-stepper-glyph);
+  cursor: pointer;
+}
+
+.minus {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.plus {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.button:disabled {
+  background: var(--color-beige-soft);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.value {
+  min-width: var(--size-stepper-value);
+  text-align: center;
+  font-size: var(--font-body);
+  font-weight: var(--weight-bold);
+}

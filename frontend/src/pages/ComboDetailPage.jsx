@@ -46,6 +46,7 @@ export default function ComboDetailPage() {
         ingredientIds,
         ingredients: result.items,
         sourceComboId: combo.comboId,
+        imageUrl: combo.imageUrl,
       });
       navigate(ROUTES.CART);
     } catch (error) {

@@ -59,6 +59,7 @@ export default function MenuPage() {
       quantity,
       unitPrice: menu.price,
       sideMenuId: menu.sideMenuId,
+      imageUrl: menu.imageUrl,
     });
   };
 
