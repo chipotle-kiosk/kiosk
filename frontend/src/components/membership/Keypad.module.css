@@ -1,0 +1,36 @@
+/* 3열이 좌우 여백 안에서 균등하게 나뉜다. */
+.root {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-card);
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-key-height);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-key);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-price);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.key:active {
+  background: var(--color-beige-soft);
+}
+
+.delete {
+  background: var(--color-beige);
+  font-size: var(--size-key-glyph);
+}
+
+.delete:active {
+  background: var(--color-beige-soft);
+}

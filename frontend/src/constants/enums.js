@@ -32,3 +32,22 @@ export const IDLE_TIMEOUT_MS = 120000;
 // 장바구니 수량 범위 (UI-06, SR-05)
 export const MIN_QUANTITY = 1;
 export const MAX_QUANTITY = 10;
+
+// 장바구니(UI-06) 수량 [+] 버튼의 최대값. 서버 허용 범위(MAX_QUANTITY)와 별개로 화면에서만 제한한다.
+export const STEPPER_MAX_QUANTITY = 9;
+
+// 주문 완료(UI-09) 화면에서 자동으로 UI-01로 돌아가기까지의 시간
+export const COMPLETE_AUTO_RETURN_MS = 30000;
+
+// 직원 화면(UI-10) 주문 목록 자동 새로고침 간격
+export const STAFF_POLL_INTERVAL_MS = 5000;
+
+// 화면 표시용 이름
+export const ORDER_TYPE_LABEL = { DINE_IN: '매장', TAKEOUT: '포장' };
+export const ORDER_STATUS_LABEL = {
+  PENDING: '결제대기',
+  PAID: '결제완료',
+  COOKING: '조리중',
+  READY: '준비완료',
+  PICKED_UP: '수령완료',
+};

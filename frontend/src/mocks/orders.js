@@ -1,6 +1,6 @@
 // API명세 #7~#9 목. 담당: UI-06~10
 //  - 결제: 기본은 승인. 총액이 100,000원 이상이면 402 거절(한도 초과(모의)).
-//  - VITE_MOCK_PAYMENT_UNKNOWN=true 이면 모든 결제가 503 결과 불명확(UNKNOWN).
+//  - 총액이 정확히 99,999원이거나 VITE_MOCK_PAYMENT_UNKNOWN=true 이면 503 결과 불명확(UNKNOWN).
 import { MAX_QUANTITY, MIN_QUANTITY } from '../constants/enums.js';
 import { SIDE_MENUS } from './data.js';
 import { apiError, makeViolation, toIso, todayDate } from './helpers.js';
@@ -9,6 +9,7 @@ import { validateSelection } from './menu.js';
 import { nextOrderId, nextOrderItemId, nextOrderNo, nextPaymentId, orders } from './store.js';
 
 const DECLINE_THRESHOLD = 100000;
+const UNKNOWN_AMOUNT = 99999; // 합계가 정확히 이 금액이면 결과 불명확(503). 목 가격으로는 만들 수 없으니 환경변수로도 재현할 수 있다.
 const ORDER_TYPES = ['DINE_IN', 'TAKEOUT'];
 const PAYMENT_METHODS = ['CARD', 'EASY_PAY'];
 
@@ -151,7 +152,7 @@ export async function requestPayment(orderId, method) {
     ...extra,
   });
 
-  if (import.meta.env.VITE_MOCK_PAYMENT_UNKNOWN === 'true') {
+  if (import.meta.env.VITE_MOCK_PAYMENT_UNKNOWN === 'true' || order.totalAmount === UNKNOWN_AMOUNT) {
     order.payments.push({ ...record, result: 'UNKNOWN' });
     throw apiError(503, 'PAYMENT_RESULT_UNKNOWN', '결제 결과를 확인하지 못했어요. 주문 상태를 확인한 뒤 다시 시도해 주세요.', {
       retryable: true,

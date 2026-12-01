@@ -155,6 +155,15 @@ export default function CustomizePage() {
         if (index >= 0) setStep(index);
         return;
       }
+      // 추천 조합과 같은 구성이면 그 조합의 사진을 장바구니 카드에 쓴다. 사진을 못 가져와도 담기는 계속한다.
+      let imageUrl = null;
+      if (result.matchedComboId !== null) {
+        try {
+          imageUrl = (await getComboDetail(result.matchedComboId)).imageUrl;
+        } catch {
+          imageUrl = null;
+        }
+      }
       const cartItem = {
         itemType: ITEM_TYPE.CUSTOM,
         itemName: result.itemName,
@@ -162,6 +171,7 @@ export default function CustomizePage() {
         ingredientIds: orderedIds,
         ingredients: result.items,
         sourceComboId: result.matchedComboId,
+        imageUrl,
       };
       if (editItem) updateItem(editItem.cartItemId, cartItem);
       else addItem({ ...cartItem, quantity: 1 });
