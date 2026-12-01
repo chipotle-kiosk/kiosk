@@ -13,12 +13,14 @@ import { ITEM_TYPE, MAX_QUANTITY, MIN_QUANTITY } from '../constants/enums.js';
  *     ingredientIds, ingredients, // CUSTOM
  *     sideMenuId,                 // SIDE
  *     sourceComboId,              // 선택
+ *     imageUrl,                   // 선택. 장바구니 카드의 사진 (없으면 베이지 자리표시)
  *   }
  *
- * 회원 정보(member): { memberNo, maskedMemberNo, nickname } 또는 null
+ * 회원 정보(member): { memberNo, maskedMemberNo, nickname, points } 또는 null
+ * memberInput: UI-07에서 입력 중인 멤버십 번호(숫자 문자열). reset()으로 함께 지워진다.
  */
 
-const initialState = { orderType: null, member: null, items: [] };
+const initialState = { orderType: null, member: null, memberInput: '', items: [] };
 
 function clampQuantity(value) {
   const n = Math.trunc(Number(value));
@@ -60,6 +62,8 @@ function reducer(state, action) {
       return { ...state, member: action.member };
     case 'CLEAR_MEMBER':
       return { ...state, member: null };
+    case 'SET_MEMBER_INPUT':
+      return { ...state, memberInput: action.memberInput };
     case 'RESET':
       return initialState;
     default:
@@ -87,11 +91,12 @@ export function CartProvider({ children }) {
   const clearItems = useCallback(() => dispatch({ type: 'CLEAR_ITEMS' }), []);
   const setOrderType = useCallback((orderType) => dispatch({ type: 'SET_ORDER_TYPE', orderType }), []);
   const setMember = useCallback(
-    ({ memberNo, maskedMemberNo, nickname }) =>
-      dispatch({ type: 'SET_MEMBER', member: { memberNo, maskedMemberNo, nickname } }),
+    ({ memberNo, maskedMemberNo, nickname, points }) =>
+      dispatch({ type: 'SET_MEMBER', member: { memberNo, maskedMemberNo, nickname, points } }),
     [],
   );
   const clearMember = useCallback(() => dispatch({ type: 'CLEAR_MEMBER' }), []);
+  const setMemberInput = useCallback((memberInput) => dispatch({ type: 'SET_MEMBER_INPUT', memberInput }), []);
   const reset = useCallback(() => dispatch({ type: 'RESET' }), []);
 
   const value = useMemo(() => {
@@ -101,6 +106,7 @@ export function CartProvider({ children }) {
     return {
       orderType: state.orderType,
       member: state.member,
+      memberInput: state.memberInput,
       items: state.items,
       totalQuantity,
       totalAmount,
@@ -112,9 +118,22 @@ export function CartProvider({ children }) {
       setOrderType,
       setMember,
       clearMember,
+      setMemberInput,
       reset,
     };
-  }, [state, addItem, updateItem, changeQuantity, removeItem, clearItems, setOrderType, setMember, clearMember, reset]);
+  }, [
+    state,
+    addItem,
+    updateItem,
+    changeQuantity,
+    removeItem,
+    clearItems,
+    setOrderType,
+    setMember,
+    clearMember,
+    setMemberInput,
+    reset,
+  ]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
