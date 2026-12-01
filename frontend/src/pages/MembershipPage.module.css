@@ -1,0 +1,106 @@
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--back-button-top) + var(--size-back-button) + var(--space-back-title-form)) var(--space-page-wide) var(--space-xl);
+}
+
+/* 8칸 입력 표시: 칸마다 밑줄, 입력한 숫자는 밑줄 위에 */
+.cells {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap-member-cell);
+  margin-top: var(--space-xl);
+}
+
+.cell {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: var(--size-member-cell-width);
+  height: var(--size-member-cell-height);
+  border-bottom: var(--border-member-cell);
+  font-size: var(--font-price);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.keypad {
+  margin-top: var(--space-lg);
+}
+
+/* 조회 결과 카드와 오류 문구가 들어가는 자리 */
+.status {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  margin-top: var(--space-md);
+}
+
+.memberCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-xs) 0;
+}
+
+.memberTop {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.nickname {
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.masked {
+  font-size: var(--font-caption);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+}
+
+.points {
+  font-size: var(--font-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-primary);
+}
+
+.error {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-body);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  color: var(--color-primary);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.footer > button:first-child {
+  width: 100%;
+}
+
+.guest {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: var(--font-body);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
