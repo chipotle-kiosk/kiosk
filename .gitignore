@@ -20,3 +20,4 @@ target/
 out/
 application-local.properties
 application-local.yml
+.env
