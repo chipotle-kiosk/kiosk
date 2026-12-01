@@ -35,13 +35,14 @@ INSERT INTO ingredient (ingredient_id, group_id, name, extra_price, available) V
 (18, 6, '과카몰리',         2000,  TRUE);
 
 -- 추천 조합 (상위 6개. 3번은 바바코아 품절이라 품절 조합 예시)
+-- 사진은 frontend/public/images/ 의 파일을 가리킨다 (화면과 같은 주소에서 제공됨)
 INSERT INTO recommended_combo (combo_id, name, description, display_rank, image_url) VALUES
-(1, '치킨 부리또 볼',       '현미와 블랙빈을 올린 치킨 볼',          1, 'https://example.com/images/combo-1.jpg'),
-(2, '스테이크 부리또',      '핀토빈과 살사 로하를 넣은 스테이크 부리또', 2, 'https://example.com/images/combo-2.jpg'),
-(3, '바바코아 샐러드',      NULL,                                   3, 'https://example.com/images/combo-3.jpg'),
-(4, '카르니타스 타코',      '살사 베르데를 곁들인 카르니타스 타코',   4, 'https://example.com/images/combo-4.jpg'),
-(5, '소프리타스 비건 볼',   '화이타 야채를 올린 비건 볼',             5, 'https://example.com/images/combo-5.jpg'),
-(6, '치킨 과카몰리 부리또', '과카몰리를 추가한 치킨 부리또',          6, 'https://example.com/images/combo-6.jpg');
+(1, '치킨 부리또 볼',       '현미와 블랙빈을 올린 치킨 볼',          1, '/images/combo-chicken-bowl.jpg'),
+(2, '스테이크 부리또',      '핀토빈과 살사 로하를 넣은 스테이크 부리또', 2, '/images/combo-steak-burrito.jpg'),
+(3, '바바코아 샐러드',      NULL,                                   3, '/images/combo-barbacoa-salad.jpg'),
+(4, '카르니타스 타코',      '살사 베르데를 곁들인 카르니타스 타코',   4, '/images/combo-04.jpg'),
+(5, '소프리타스 비건 볼',   '화이타 야채를 올린 비건 볼',             5, '/images/combo-05.jpg'),
+(6, '치킨 과카몰리 샐러드', '과카몰리를 추가한 치킨 샐러드',          6, '/images/combo-06.jpg');
 
 INSERT INTO recommended_combo_ingredient (combo_id, ingredient_id) VALUES
 -- 1 치킨 부리또 볼: 볼, 현미, 블랙빈, 치킨, 살사 로하, 치즈 = 12800
@@ -54,16 +55,16 @@ INSERT INTO recommended_combo_ingredient (combo_id, ingredient_id) VALUES
 (4, 3), (4, 5), (4, 8), (4, 12), (4, 15), (4, 16),
 -- 5 소프리타스 비건 볼: 볼, 현미, 블랙빈, 소프리타스, 살사 로하, 화이타 야채 = 12800
 (5, 1), (5, 6), (5, 7), (5, 13), (5, 14), (5, 17),
--- 6 치킨 과카몰리 부리또: 부리또, 현미, 블랙빈, 치킨, 살사 로하, 과카몰리 = 14800
-(6, 2), (6, 6), (6, 7), (6, 9),  (6, 14), (6, 18);
+-- 6 치킨 과카몰리 샐러드: 샐러드, 현미, 블랙빈, 치킨, 살사 로하, 과카몰리 = 14800
+(6, 4), (6, 6), (6, 7), (6, 9),  (6, 14), (6, 18);
 
 -- 사이드·음료 (3 콜라는 API명세 예시와 같음)
 INSERT INTO side_menu (side_menu_id, category, name, description, price, image_url, available) VALUES
-(1, 'SIDE',  '칩',             '바삭한 토르티야 칩',     2000, 'https://example.com/images/side-1.jpg', TRUE),
-(2, 'SIDE',  '칩 & 과카몰리',  '칩과 과카몰리 세트',     4500, 'https://example.com/images/side-2.jpg', TRUE),
-(3, 'DRINK', '콜라',           NULL,                    2500, 'https://example.com/images/side-3.jpg', TRUE),
-(4, 'DRINK', '사이다',         NULL,                    2500, 'https://example.com/images/side-4.jpg', TRUE),
-(5, 'DRINK', '레모네이드',     NULL,                    3000, 'https://example.com/images/side-5.jpg', FALSE);
+(1, 'SIDE',  '칩',             '바삭한 토르티야 칩',     2000, '/images/side-chips.jpg', TRUE),
+(2, 'SIDE',  '칩 & 과카몰리',  '칩과 과카몰리 세트',     4500, '/images/side-guacamole.jpg', TRUE),
+(3, 'DRINK', '콜라',           NULL,                    2500, '/images/drink-cola.jpg', TRUE),
+(4, 'DRINK', '사이다',         NULL,                    2500, '/images/drink-cider.jpg', TRUE),
+(5, 'DRINK', '레모네이드',     NULL,                    3000, NULL, FALSE);
 
 -- 테스트 회원 (실제 개인정보 아님)
 INSERT INTO member (member_id, member_no, nickname, points) VALUES
