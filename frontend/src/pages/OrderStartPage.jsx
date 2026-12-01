@@ -20,6 +20,8 @@ export default function OrderStartPage() {
       <div className={styles.decoTop} aria-hidden="true" />
       <div className={styles.decoBottom} aria-hidden="true" />
 
+      <img className={styles.logo} src="/images/logo-chipotle.png" alt="치폴레 로고" />
+
       <div className={styles.hero}>
         <h1 className={styles.title}>환영합니다</h1>
         <p className={styles.subtitle}>

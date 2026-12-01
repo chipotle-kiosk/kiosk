@@ -28,6 +28,22 @@
   background: var(--color-panel);
 }
 
+/* 로고는 제목 바로 위, 가운데 정렬. 제목·부제 위치는 그대로 두고 로고만 그 위 빈 공간에 놓는다.
+   장식 원보다 뒤에 있는 요소라서 겹쳐도 로고가 위에 보인다. 가로·세로를 같은 값으로 고정해 로딩 중에도 자리가 흔들리지 않는다. */
+.logo {
+  position: absolute;
+  top: calc(var(--space-hero-top) - var(--size-logo) - var(--space-lg));
+  right: 0;
+  left: 0;
+  display: block;
+  width: var(--size-logo);
+  height: var(--size-logo);
+  margin: 0 auto;
+  object-fit: contain;
+  /* 로고 파일은 배경이 흰색이라 크림 배경 위에서 흰 네모가 보인다. 파일은 그대로 두고 곱하기 합성으로 흰색을 배경색에 녹인다. */
+  mix-blend-mode: multiply;
+}
+
 .hero {
   position: absolute;
   top: var(--space-hero-top);
